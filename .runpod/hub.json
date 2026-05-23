@@ -1,0 +1,54 @@
+{
+  "title": "Runpod Depth-Anything-V2 (Monocular Depth)",
+  "description": "Serverless GPU monocular depth estimation with Depth-Anything-V2 (and DPT). Returns raw depth maps, colorized depth, surface normals, disparity, and a top-down point-cloud preview.",
+  "type": "serverless",
+  "category": "vision",
+  "iconUrl": "https://example.com/icon.png",
+  "config": {
+    "runsOn": "GPU",
+    "containerDiskInGb": 15,
+    "presets": [
+      {
+        "name": "Small (Fast)",
+        "defaults": {
+          "DEPTH_MODEL": "depth-anything/Depth-Anything-V2-Small-hf"
+        }
+      },
+      {
+        "name": "Base",
+        "defaults": {
+          "DEPTH_MODEL": "depth-anything/Depth-Anything-V2-Base-hf"
+        }
+      },
+      {
+        "name": "Large (Best)",
+        "defaults": {
+          "DEPTH_MODEL": "depth-anything/Depth-Anything-V2-Large-hf"
+        }
+      },
+      {
+        "name": "Metric Indoor",
+        "defaults": {
+          "DEPTH_MODEL": "depth-anything/Depth-Anything-V2-Metric-Indoor-Large-hf"
+        }
+      },
+      {
+        "name": "Metric Outdoor",
+        "defaults": {
+          "DEPTH_MODEL": "depth-anything/Depth-Anything-V2-Metric-Outdoor-Large-hf"
+        }
+      }
+    ],
+    "env": [
+      {
+        "key": "DEPTH_MODEL",
+        "input": {
+          "name": "Depth Model",
+          "type": "string",
+          "description": "HuggingFace model id used for depth estimation. One of the Depth-Anything-V2 / DPT models supported by the handler.",
+          "default": "depth-anything/Depth-Anything-V2-Small-hf"
+        }
+      }
+    ]
+  }
+}

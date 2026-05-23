@@ -1,0 +1,113 @@
+{
+  "tests": [
+    {
+      "name": "depth_single_image",
+      "input": {
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/320px-PNG_transparency_demonstration_1.png",
+        "tasks": ["depth"],
+        "model": "depth-anything/Depth-Anything-V2-Small-hf",
+        "max_size": 512
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "colorized_viridis",
+      "input": {
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/320px-PNG_transparency_demonstration_1.png",
+        "tasks": ["colorized"],
+        "colormap": "viridis",
+        "model": "depth-anything/Depth-Anything-V2-Small-hf",
+        "max_size": 512
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "normals_map",
+      "input": {
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/320px-PNG_transparency_demonstration_1.png",
+        "tasks": ["normals"],
+        "model": "depth-anything/Depth-Anything-V2-Small-hf",
+        "max_size": 512
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "disparity_output",
+      "input": {
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/320px-PNG_transparency_demonstration_1.png",
+        "tasks": ["disparity"],
+        "model": "depth-anything/Depth-Anything-V2-Small-hf",
+        "max_size": 512
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "point_cloud_preview",
+      "input": {
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/320px-PNG_transparency_demonstration_1.png",
+        "tasks": ["point_cloud"],
+        "model": "depth-anything/Depth-Anything-V2-Small-hf",
+        "max_size": 512,
+        "point_cloud_grid": 384
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "multi_image_batch_all_tasks",
+      "input": {
+        "images": [
+          {"type": "url", "data": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/320px-PNG_transparency_demonstration_1.png"},
+          {"type": "url", "data": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Sample_text.png/320px-Sample_text.png"}
+        ],
+        "tasks": ["depth", "colorized", "normals", "disparity"],
+        "colormap": "magma",
+        "model": "depth-anything/Depth-Anything-V2-Small-hf",
+        "max_size": 512,
+        "output_format": "webp"
+      },
+      "timeout": 300000
+    },
+    {
+      "name": "large_model_colorized_turbo",
+      "input": {
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/320px-PNG_transparency_demonstration_1.png",
+        "tasks": ["depth", "colorized"],
+        "colormap": "turbo",
+        "model": "depth-anything/Depth-Anything-V2-Large-hf",
+        "max_size": 768
+      },
+      "timeout": 300000
+    },
+    {
+      "name": "metric_indoor",
+      "input": {
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/320px-PNG_transparency_demonstration_1.png",
+        "tasks": ["depth", "colorized"],
+        "include_raw": true,
+        "model": "depth-anything/Depth-Anything-V2-Metric-Indoor-Large-hf",
+        "max_size": 768
+      },
+      "timeout": 300000
+    }
+  ],
+  "config": {
+    "gpuTypeId": "NVIDIA GeForce RTX 4090",
+    "gpuCount": 1,
+    "env": [
+      {
+        "key": "DEPTH_MODEL",
+        "value": "depth-anything/Depth-Anything-V2-Small-hf"
+      }
+    ],
+    "allowedCudaVersions": [
+      "12.7",
+      "12.6",
+      "12.5",
+      "12.4",
+      "12.3",
+      "12.2",
+      "12.1",
+      "12.0"
+    ]
+  }
+}
