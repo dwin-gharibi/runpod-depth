@@ -1,0 +1,10 @@
+runpod
+transformers>=4.40.0
+torch
+torchvision
+Pillow
+numpy
+opencv-python-headless
+matplotlib
+requests
+accelerate
